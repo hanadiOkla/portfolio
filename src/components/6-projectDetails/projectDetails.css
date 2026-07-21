@@ -1,0 +1,280 @@
+/* ==========================================================================
+   الكونتينر الرئيسي وتنسيقات الصفحة الأساسية
+   ========================================================================== */
+.project-details-container {
+  color: var(--title);
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.back-to-home-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--subtitle);
+  text-decoration: none;
+  font-size: 1.05rem;
+  transition: color 0.3s ease;
+}
+
+.back-to-home-link:hover {
+  color: var(--blue);
+}
+
+/* ==========================================================================
+   تنسيق معرض الصور (السلايدر المستقل بالأعلى)
+   ========================================================================== */
+.project-slider-section {
+  width: 100%;
+  margin-bottom: 3.5rem;
+  display: block;
+}
+
+.slider-wrapper {
+  position: relative;
+  width: 100%;
+  max-height: 550px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  background-color: #111;
+}
+
+.slider-image {
+  width: 100%;
+  height: auto;
+  max-height: 550px;
+  object-fit: contain;
+  display: block;
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  font-size: 1.1rem;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.slider-arrow:hover {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.slider-arrow.prev { left: 20px; }
+.slider-arrow.next { right: 20px; }
+
+.slider-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dot.active {
+  background-color: #d4c5b9;
+  width: 20px;
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   هيكل الـ Grid لحل مشكلة اختفاء النصوص والوصف بشكل نهائي
+   ========================================================================== */
+.project-content-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr; /* 60% لكتلة الوصف و 40% للكرت الجانبي */
+  gap: 3rem;
+  width: 100%;
+  align-items: flex-start;
+}
+
+/* الجهة اليسرى: نصوص المشروع ووصفه */
+.project-info-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.project-display-title {
+  font-size: 2.3rem;
+  color: var(--title);
+  font-weight: bold;
+  margin: 0;
+}
+
+.project-display-subtitle {
+  font-size: 1.2rem;
+  color: var(--subtitle);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.project-display-desc {
+  color: var(--subtitle);
+  line-height: 1.7;
+  font-size: 1.05rem;
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* الجهة اليمنى: كرت التحكم الجانبي الثابت عند النزول */
+.project-sidebar-right {
+  position: sticky;
+  top: 40px;
+}
+
+.sticky-action-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; 
+  background-color: rgba(128, 128, 128, 0.05);
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  transition: background-color 0.3s ease;
+}
+
+/* ==========================================================================
+   تنسيقات الـ Tech Stack الداخلية
+   ========================================================================== */
+.tech-stack-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tech-stack-title {
+  font-size: 1.25rem;
+  color: var(--title); 
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+
+.tech-stack-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex; 
+  flex-direction: column; 
+  gap: 0.8rem;
+}
+
+.tech-stack-item {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column; 
+  gap: 0.2rem;
+}
+
+.tech-label {
+  color: var(--title);
+  font-weight: bold;
+}
+
+.tech-value {
+  color: var(--subtitle);
+}
+
+/* ==========================================================================
+   تنسيق الأزرار الذكية المتغيرة تلقائياً حسب المود (أسود باللايت / أبيض بالدارك)
+   ========================================================================== */
+.action-buttons-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem; 
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border-radius: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* تنسيق أيقونات الـ SVG لتتوسط وتأخذ لون النص تلقائياً */
+.btn-icon-svg {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: middle;
+  color: inherit; /* ترث اللون المتغير تلقائياً */
+}
+
+/* إعدادات الفيل ليكون متطابقاً مع رسمة جيت هب والويب */
+.github-icon {
+  fill: currentColor;
+}
+.web-icon {
+  fill: none; /* لمنع حشو الدائرة الداخلية للكرة الأرضية */
+}
+
+/* 1. زر المعاينة الأساسي (Show Website) بخلفية بيج ونص متقلب */
+.primary-btn {
+  background-color: #d4c5b9;
+  color: var(--title) !important; /* أسود في وضع النهار، أبيض في الليل */
+}
+
+.primary-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 2. زر الكود المفرغ (View Code) بحدود ونص متقلب بالكامل */
+.secondary-btn {
+  background-color: transparent;
+  color: var(--title) !important; /* أسود في وضع النهار، أبيض في الليل */
+  border: 2px solid var(--title);  /* الحدود تتبع نفس اللون المتقلب للمشروع */
+}
+
+.secondary-btn:hover {
+  background-color: var(--border); 
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   التجاوب البرمجي مع الشاشات الصغيرة والهواتف
+   ========================================================================== */
+@media (max-width: 900px) {
+  .project-content-grid {
+    grid-template-columns: 1fr; /* قلب العرض لعمود واحد عند صغر الشاشة */
+    gap: 2.5rem;
+  }
+  
+  .project-sidebar-right {
+    position: static;
+  }
+}

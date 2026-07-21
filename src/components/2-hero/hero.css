@@ -1,84 +1,200 @@
-/* =====================
-table of contents 
-========================
-1. Left Section
-2. Right Section ==> (Animation)
- */
+/* ==========================================================================
+   Table of Contents
+   ==========================================================================
+   1. Main Layout & Section Base
+   2. Left Section (Avatar & Typography)
+   3. Skills & Technical Expertise Section
+   4. Icons & Social Links
+   5. Right Section (Lottie Animation)
+   6. Responsive Design (Media Queries)
+   ========================================================================== */
 
-
-/* =====================
-    1. Left Section
- ========================*/
+/* ==========================================================================
+   1. Main Layout & Section Base
+   ========================================================================== */
 section.hero {
     margin-top: 3rem;
-}
-
-section.hero .parent-avatar.flex {
-    align-items: end;
-    gap: 0.6rem;
-    min-height: 88px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
 }
 
 section.hero .left-section {
     flex-grow: 1;
+    max-width: 60%;
+}
+
+/* ==========================================================================
+   2. Left Section (Avatar & Typography)
+   ========================================================================== */
+section.hero .parent-avatar.flex {
+    align-items: flex-end;
+    gap: 0.6rem;
+    min-height: 88px;
+    margin-bottom: 1.5rem;
+}
+
+section.hero .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 1px solid darkorange;
+    padding: 2px;
+    box-shadow: 2px 2px 40px rgba(235, 160, 62, 0.904) inset;
+    object-fit: cover;
 }
 
 section.hero .icon-verified {
     color: var(--blue);
     font-size: 1.1rem;
     margin-bottom: 0.3rem;
-
 }
 
-
-section.hero .avatar {
-    width: 88px;
-    border-radius: 50%;
-    border: 1px solid darkorange;
-    padding: 2px;
-    box-shadow: 2px 2px 40px rgba(235, 160, 62, 0.904) inset;
-
-}
-
-section.hero h1.title {
-    font-size: 2.85rem;
-    line-height: 2.85rem;
-    margin: 24px 0;
+section.hero .title {
     color: var(--title);
+    font-weight: bold;
+    font-family: sans-serif;
+}
+
+section.hero h1.main-title {
+    font-size: 2.85rem;
+    line-height: 3.2rem;
+    margin: 0 0 12px 0;
+}
+
+section.hero h2.sub-title {
+    font-size: 1.8rem;
+    line-height: 2.2rem;
+    margin: 0 0 24px 0;
+    opacity: 0.85;
 }
 
 section.hero p.subtitle {
     color: var(--subtitle);
-    font-size: 0.9rem;
-    line-height: 1.65rem;
-    margin-bottom: 32px;
+    font-size: 0.95rem;
+    line-height: 1.7rem;
+    margin: 0 0 24px 0;
 }
 
+/* ==========================================================================
+   3. Skills & Technical Expertise Section
+   ========================================================================== */
+section.hero .skills-section {
+    margin: 0 0 24px 0;
+}
+
+section.hero .skills-title {
+    color: var(--title); 
+    font-size: 1.05rem;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+}
+
+section.hero .skills-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+section.hero .skills-list li {
+    color: var(--subtitle);
+    font-size: 0.95rem;
+    line-height: 1.7rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+section.hero .skills-list li::before {
+    content: "•";
+    color: darkorange;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+section.hero .skills-list li strong {
+    color: var(--title);
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+/* ==========================================================================
+   4. Icons & Social Links
+   ========================================================================== */
 section.hero .all-icons {
     font-size: 1.3rem;
     gap: 1.5rem;
     color: var(--subtitle);
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+}
+
+section.hero .all-icons .icon {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    color: var(--subtitle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
 }
 
 section.hero .all-icons .icon:hover {
     font-size: 1.5rem;
-    transition: 0.3s;
-    cursor: pointer;
     color: var(--icon-hover);
-
+    transform: translateY(-2px);
 }
 
-/* =====================
-    2. Right Section  (Animation)
- ========================*/
- .animation{
-    width: 75%;
-    translate:  100px 55px;
-    margin-right: 4.5rem;
- }
+/* تنسيق خاص بأيقونة SVG الواتساب */
+section.hero .all-icons .icon-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
 
+section.hero .all-icons .icon-whatsapp svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    transition: all 0.3s ease;
+}
+
+section.hero .all-icons .icon-whatsapp:hover svg {
+    fill: #25d366;
+    transform: scale(1.15);
+}
+
+/* ==========================================================================
+   5. Right Section (Lottie Animation)
+   ========================================================================== */
+section.hero .animation {
+    width: 35%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translate(20px, 20px);
+}
+
+section.hero .contact-animation {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* ==========================================================================
+   6. Responsive Design (Media Queries)
+   ========================================================================== */
 @media (max-width: 1200px) {
-    section.hero .animation{
+    section.hero {
+        flex-direction: column;
+    }
+
+    section.hero .left-section {
+        max-width: 100%;
+    }
+
+    section.hero .animation {
         display: none;
     }
 }

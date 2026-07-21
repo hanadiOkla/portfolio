@@ -157,6 +157,16 @@ header .fixed ul.modal li:last-child {
 
 }
 
+.sticky-header {
+  position: sticky;
+  top: 1rem; /* أو top: 0 حسب التنسيق المطلوب */
+  z-index: 99;
+  /* خياري: تعتيم الخلفية لمنع تداخل الكلام تحت الهيدر أثناء السكرول */
+  background-color: rgba(83, 83, 88, 0.212); /* لون متناسق مع الداكن */
+  backdrop-filter: blur(4px);
+  border-radius: 50px;
+}
+
 /* =====================
 4. Responsive Design (media query)
 =========================*/
